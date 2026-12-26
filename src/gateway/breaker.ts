@@ -21,7 +21,8 @@ export class CircuitBreaker {
       return undefined;
     }
     if (this.state === "open") {
-      if (this.now() - this.openedAt < this.cooldownMs) {
+      const waited = this.now() - this.openedAt;
+      if (waited > this.cooldownMs) {
         return undefined;
       }
       this.transition("half_open");
