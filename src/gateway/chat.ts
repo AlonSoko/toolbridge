@@ -259,12 +259,12 @@ function exactCacheKey(
   const urls = request.targets.map(
     (target) => settings.providers.get(target.provider)?.url,
   );
-  const bytes = JSON.stringify([
-    request.req.path,
+  const bytes = JSON.stringify({
+    path: request.req.path,
     material,
-    [...bodies],
+    bodies: [...bodies],
     urls,
-  ]);
+  });
   return "tb:cache:v1:" + createHash("sha256").update(bytes).digest("hex");
 }
 
