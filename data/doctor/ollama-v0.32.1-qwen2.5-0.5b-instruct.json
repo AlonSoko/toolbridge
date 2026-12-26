@@ -8,7 +8,7 @@
       "verdict": "pass",
       "detail": "expected output and stop reason",
       "control": "unneeded",
-      "ms": 728
+      "ms": 731
     },
     {
       "id": "chat/json/parallel",

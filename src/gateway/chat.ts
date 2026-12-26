@@ -260,7 +260,6 @@ function exactCacheKey(
     (target) => settings.providers.get(target.provider)?.url,
   );
   const bytes = JSON.stringify([
-    request.key.tenantId,
     request.req.path,
     material,
     [...bodies],
